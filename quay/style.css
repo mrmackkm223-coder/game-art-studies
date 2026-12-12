@@ -1,0 +1,84 @@
+.quay {
+  --paper: #eeede6;
+  --ink: #252c28;
+  --muted: #4e5a52;
+  --rule: #b1b5a8;
+  --accent: #32584f;
+  --image-bed: #202d2d;
+}
+
+.quay-case {
+  width: min(100%, 69rem);
+  margin-inline: auto;
+}
+
+.quay-heading {
+  gap: .75rem 2rem;
+  padding-block: clamp(1.55rem, 3.7vw, 3rem) clamp(.9rem, 2.3vw, 1.65rem);
+}
+
+.quay-summary {
+  max-width: 25ch;
+  color: var(--muted);
+  font-size: clamp(.91rem, 1.3vw, 1.06rem);
+}
+
+.quay-render img,
+.quay-tech {
+  width: 100%;
+  height: auto;
+  color: #fff;
+  background: var(--image-bed);
+}
+
+.quay-render figcaption {
+  margin-top: .55rem;
+  color: var(--muted);
+  font: 650 .7rem/1.4 var(--mono);
+  letter-spacing: .055em;
+}
+
+.quay-section {
+  margin-top: clamp(1.85rem, 4.8vw, 4.25rem);
+  padding-top: clamp(1rem, 2.7vw, 2rem);
+  border-top: 1px solid var(--rule);
+}
+
+.quay-section-head,
+.quay-surfaces {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: .7rem 2rem;
+}
+
+.quay-section-head { margin-bottom: clamp(.9rem, 2.1vw, 1.45rem); }
+
+.quay-section h2 {
+  font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+  line-height: .9;
+}
+
+.quay-section p {
+  max-width: 51ch;
+  color: var(--muted);
+  font-size: .94rem;
+}
+
+.quay-surfaces p { margin-top: .7rem; }
+
+.quay-credit {
+  margin-block: clamp(1.55rem, 3.6vw, 2.75rem);
+  color: var(--muted);
+  font-size: .83rem;
+}
+
+@media (max-width: 40rem) {
+  .quay-heading,
+  .quay-section-head,
+  .quay-surfaces { grid-template-columns: 1fr; }
+
+  .quay-heading { display: grid; }
+  .quay-summary { max-width: 42ch; }
+  .quay-surfaces { gap: 1.05rem; }
+}
