@@ -18,6 +18,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preload" href="./media/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./commission/style.css">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -32,7 +33,10 @@
     <main id="main" class="shell">
       <div class="index-heading">
         <h1>Blender Studies</h1>
-        <p>Independent props, product films, and environments by ForgeWorld Gaming Studio.</p>
+        <div>
+          <p>Independent props, product films, and environments by ForgeWorld Gaming Studio.</p>
+          <a class="text-link" href="#commissions">Commission prices &amp; reel <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
 
       <div class="project-grid">
@@ -101,11 +105,52 @@
         </article>
       </div>
 
-      <aside class="related" aria-labelledby="related-title">
-        <p class="label">Interactive game asset</p>
-        <h2 id="related-title">AEGIS S-03 Pressure Plate</h2>
-        <a class="text-link" href="https://mrmackkm223-coder.github.io/aegis-pressure-plate/">Try the free AEGIS demo <span aria-hidden="true">↗</span></a>
-      </aside>
+      <section class="commissions" id="commissions" aria-labelledby="commissions-title">
+        <div class="commission-copy">
+          <h2 id="commissions-title">Commissions</h2>
+          <div class="offer">
+            <h3>Custom game prop</h3>
+            <p class="rate">from <strong>US$50</strong></p>
+            <p>One simple prop with an editable .blend file, a GLB export and one revision.</p>
+          </div>
+          <div class="offer">
+            <h3>Product shot</h3>
+            <p class="rate">from <strong>US$150</strong></p>
+            <p>Up to 15 seconds of animation from your prepared 3D model. Includes an MP4 and one revision.</p>
+          </div>
+          <p class="terms">These are estimates. Final price and timing depend on the scope.</p>
+          <p class="brief">Add your email and a short brief. Tell me how you’ll use the work, your preferred format and your budget or target date. Include a reference link if you have one.</p>
+          <a class="quote" href="https://docs.google.com/forms/d/e/1FAIpQLSd3O25a2BZxGk1dHL9_1sSO9ZIZ4ROgQf5vanPXQYZMF0eodQ/viewform">Request a quote <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <figure class="reel">
+          <video controls playsinline preload="none" poster="./commission/Lowtide-Reel.webp" width="1920" height="1080" aria-labelledby="reel-title" aria-describedby="reel-description">
+            <source src="./commission/Lowtide-Reel.mp4" type="video/mp4">
+            <track kind="captions" src="./commission/Lowtide-Reel.vtt" srclang="en" label="English">
+            <p><a href="./commission/Lowtide-Reel.mp4">Open the Lowtide reel as an MP4</a>.</p>
+          </video>
+          <figcaption>
+            <div class="reel-heading">
+              <p class="label" id="reel-title">Lowtide · 12-second process reel</p>
+              <a class="text-link" href="./commission/Lowtide-Reel.mp4">Open MP4 <span aria-hidden="true">↗</span></a>
+            </div>
+            <p id="reel-description">Two silent views of the clay model turn into a moonlit harbor. At seven seconds, water laps and wings flutter as a moth lifts off a skiff. A brass chime rings as it lights a lantern.</p>
+          </figcaption>
+        </figure>
+      </section>
+
+      <div class="asset-pair">
+        <aside class="related" aria-labelledby="related-title">
+          <p class="label">Interactive game asset</p>
+          <h2 id="related-title">AEGIS S-03 Pressure Plate</h2>
+          <a class="text-link" href="https://mrmackkm223-coder.github.io/aegis-pressure-plate/">Try the free AEGIS demo <span aria-hidden="true">↗</span></a>
+        </aside>
+        <aside class="related" aria-labelledby="pack-title">
+          <p class="label">Four animated sci-fi props · GLB &amp; FBX</p>
+          <h2 id="pack-title">AEGIS Salvage Prop Pack</h2>
+          <a class="text-link" href="https://forgeworldgaming.itch.io/aegis-salvage-prop-pack">View on itch.io · US$12 minimum <span aria-hidden="true">↗</span></a>
+        </aside>
+      </div>
     </main>
 
     <footer class="site-footer shell">

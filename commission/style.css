@@ -1,0 +1,109 @@
+.index-heading .text-link { font-size: .92rem; }
+
+.commissions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(2rem, 4.8vw, 4.25rem);
+  padding-block: clamp(2.7rem, 5.4vw, 5rem);
+}
+
+.commissions h2 {
+  margin-bottom: 1.65rem;
+  font-size: clamp(3.45rem, 6.1vw, 5.4rem);
+}
+
+.offer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: .5rem .85rem;
+  padding-block: 1rem;
+  border-block-start: 1px solid var(--rule);
+}
+
+.offer h3 {
+  margin: 0;
+  font: 700 clamp(1.65rem, 2.4vw, 2.1rem)/1 var(--heading);
+}
+
+.rate { color: var(--accent); font-size: .84rem; }
+.rate strong { font-size: 1.18rem; letter-spacing: -.025em; }
+
+.offer p:last-child,
+.brief,
+#reel-description {
+  max-width: 66ch;
+  color: var(--muted);
+  font-size: .94rem;
+}
+
+.offer p:last-child { grid-column: 1 / -1; }
+
+.terms {
+  padding-top: .85rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+.brief { margin-block: 1.25rem .9rem; color: var(--ink); }
+
+.quote {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 1.25rem;
+  padding: .65rem 1.2rem;
+  background: var(--accent);
+  color: #fff;
+  font-size: .94rem;
+  font-weight: 730;
+}
+
+.quote:hover { background: var(--ink); }
+
+.reel video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #101e26;
+  color: #fff;
+}
+
+.reel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 .65rem;
+  margin-top: .45rem;
+}
+
+#reel-description { font-size: .88rem; }
+
+.asset-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.15rem, 3.5vw, 3.15rem);
+  padding-block: clamp(1.65rem, 3vw, 2.75rem);
+  border-top: 1px solid var(--rule);
+}
+
+.asset-pair .related {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.asset-pair h2 { margin-top: .6rem; line-height: 1; }
+
+@media (max-width: 55rem) {
+  .commissions { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 45rem) {
+  .asset-pair { grid-template-columns: minmax(0, 1fr); }
+}
