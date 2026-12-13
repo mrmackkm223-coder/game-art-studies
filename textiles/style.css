@@ -1,0 +1,201 @@
+.textiles {
+  --paper: #f5f2eb;
+  --ink: #222d2c;
+  --muted: #545b57;
+  --rule: #babbb0;
+  --accent: #225451;
+}
+
+.shell { max-width: max(56rem, (100svh - 18.5rem) * 2.2); }
+
+.collection-heading,
+.comparison-tools,
+.brief {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .55rem 1rem;
+}
+
+.collection-heading {
+  align-items: end;
+  padding-block: clamp(1.7rem, 3vw, 2.6rem) clamp(1.3rem, 2.4vw, 2rem);
+}
+
+h1 { font-size: clamp(2.7rem, 6.4vw, 5.7rem); }
+
+nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.sample {
+  --art: 1;
+  --notes: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: clamp(1.8rem, 4.5vw, 4rem);
+  scroll-margin-top: 1.25rem;
+}
+
+#bloom {
+  --art: 2;
+  --notes: 1;
+  --accent: #833952;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  margin-top: clamp(2.2rem, 5vw, 4.6rem);
+  padding-top: clamp(2rem, 4.2vw, 3.6rem);
+  border-top: 1px solid var(--rule);
+}
+
+.sample-heading { grid-area: 2 / var(--notes); }
+
+.sample-heading h2 {
+  margin-top: .5rem;
+  font-size: clamp(3rem, 5vw, 4.6rem);
+}
+
+.comparison {
+  position: relative;
+  grid-area: 1 / var(--art) / -1;
+  align-self: start;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.comparison input { bottom: 1.5rem; }
+
+.previews img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: #e6e2d9;
+}
+
+.comparison-tools { margin-top: .75rem; }
+
+.original:checked ~ .previews .variant,
+.variant:checked ~ .previews .original,
+.original:checked ~ .comparison-tools a.variant,
+.variant:checked ~ .comparison-tools a.original { display: none; }
+
+.original:checked ~ .comparison-tools label.original,
+.variant:checked ~ .comparison-tools label.variant {
+  background: var(--accent);
+  color: #fff;
+}
+
+.original:focus-visible ~ .comparison-tools label.original,
+.variant:focus-visible ~ .comparison-tools label.variant {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sample-notes {
+  grid-area: 3 / var(--notes);
+  margin-top: 1.1rem;
+}
+
+.sample-notes p { max-width: 42ch; }
+
+table {
+  width: 100%;
+  margin-top: 1.4rem;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: .89rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+th, td {
+  padding: .57rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+th:first-child { width: 39%; text-align: left; }
+tbody th { font-weight: 500; }
+thead { color: var(--muted); font-size: .82rem; }
+
+.sample:has(input.original:checked) tr > :nth-child(2),
+.sample:has(input.variant:checked) tr > :nth-child(3) {
+  color: var(--accent);
+  font-weight: 740;
+}
+
+summary {
+  padding-block: .85rem;
+  color: var(--accent);
+  font-size: .85rem;
+  font-weight: 730;
+  cursor: pointer;
+}
+
+summary:hover { text-decoration: underline; text-underline-offset: .24em; }
+
+details ol {
+  margin: .35rem 0 0 .32rem;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+details li {
+  position: relative;
+  padding-left: 1rem;
+  border-left: 1px solid var(--rule);
+}
+
+details li + li { padding-top: .8rem; }
+
+details li::before {
+  content: "";
+  position: absolute;
+  left: -.28rem;
+  width: .5rem;
+  height: .5rem;
+  margin-top: .4rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+details strong { display: block; color: var(--ink); }
+
+.brief {
+  margin-top: clamp(2.3rem, 5.5vw, 5rem);
+  padding-block: 1.65rem;
+  border-block: 1px solid var(--rule);
+}
+
+.brief h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); }
+.brief p { max-width: 49ch; margin-top: .8rem; }
+
+.credit {
+  max-width: 83ch;
+  margin-block: 1.5rem;
+  color: var(--muted);
+  font-size: .83rem;
+}
+
+@media (forced-colors: active) {
+  .original:checked ~ .comparison-tools label.original,
+  .variant:checked ~ .comparison-tools label.variant { text-decoration: underline; }
+}
+
+@media (max-width: 51rem) {
+  .sample { display: block; }
+  .comparison { margin-top: 1.15rem; }
+  .sample-notes { margin-top: 1.4rem; }
+  .sample-notes p { max-width: 55ch; }
+}
+
+@media (max-width: 33rem) {
+  .collection-heading { padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+  .collection-heading + .sample { margin-top: 1.65rem; }
+  .view-options label { padding-inline: .6rem; }
+}

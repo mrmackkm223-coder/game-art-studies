@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb">
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Compare two versions each of Current and Bloom, independent digital textile studies made with Geometry Nodes in Blender.">
+    <title>Parametric Textiles · Current &amp; Bloom | ForgeWorld Gaming Studio</title>
+    <link rel="canonical" href="https://mrmackkm223-coder.github.io/game-art-studies/textiles/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Parametric Textiles · Current &amp; Bloom">
+    <meta property="og:description" content="Two independent digital studies in textile pattern design, each with a second variation and the settings behind it.">
+    <meta property="og:url" content="https://mrmackkm223-coder.github.io/game-art-studies/textiles/">
+    <meta property="og:image" content="https://mrmackkm223-coder.github.io/game-art-studies/textiles/Current.jpg">
+    <meta property="og:image:width" content="2000">
+    <meta property="og:image:height" content="1500">
+    <meta property="og:image:alt" content="Current, a close-up of tapered gold ribs curving across a teal weave">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="../media/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body class="textiles">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header shell">
+      <a class="brand" href="../index.html">
+        <span class="forge-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>ForgeWorld Gaming<small>Studio</small></span>
+      </a>
+      <a class="text-link" href="https://docs.google.com/forms/d/e/1FAIpQLSd3O25a2BZxGk1dHL9_1sSO9ZIZ4ROgQf5vanPXQYZMF0eodQ/viewform">Request a quote <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="main" class="shell">
+      <div class="collection-heading">
+        <h1>Parametric textiles</h1>
+        <nav aria-label="Textile studies">
+          <a class="text-link" href="#current">Current <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#bloom">Bloom <span aria-hidden="true">↓</span></a>
+        </nav>
+      </div>
+
+      <section class="sample" id="current" aria-labelledby="current-title">
+        <div class="sample-heading">
+          <p class="label">01 &nbsp;·&nbsp; 100 × 100 mm</p>
+          <h2 id="current-title">Current</h2>
+        </div>
+        <fieldset class="comparison">
+          <legend class="visually-hidden">Current pattern</legend>
+          <input class="visually-hidden original" id="current-original" name="current-view" type="radio" aria-controls="current-image" checked>
+          <input class="visually-hidden variant" id="current-variant" name="current-view" type="radio" aria-controls="current-variation">
+          <div class="previews">
+            <img class="original" id="current-image" src="./Current.webp" width="1280" height="960" alt="Close-up of raised gold teardrops turning in staggered rows across teal woven cloth" fetchpriority="high">
+            <img class="variant" id="current-variation" src="./Current-variant.webp" width="1280" height="960" alt="Overhead view of the teal square with twelve wider-spaced rows of gold teardrops" loading="lazy" decoding="async">
+          </div>
+          <div class="comparison-tools">
+            <div class="view-options">
+              <label class="original" for="current-original">Original</label>
+              <label class="variant" for="current-variant">Variant</label>
+            </div>
+            <a class="text-link original" href="./Current.jpg">Full size<span class="visually-hidden"> Current original JPEG</span> <span aria-hidden="true">↗</span></a>
+            <a class="text-link variant" href="./Current-variant.jpg">Full size<span class="visually-hidden"> Current variant JPEG</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </fieldset>
+        <div class="sample-notes">
+          <p>Each of the 176 gold ribs turns to follow the slope of a wave. The variant, seen from above, spreads 132 ribs across the same teal weave.</p>
+          <table>
+            <caption class="visually-hidden">Current Geometry Nodes settings</caption>
+            <thead>
+              <tr><th scope="col">Control</th><th scope="col">Original</th><th scope="col">Variant</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Rows</th><td>16</td><td>12</td></tr>
+              <tr><th scope="row">Wave</th><td>6.8 mm</td><td>5.9 mm</td></tr>
+              <tr><th scope="row">Period</th><td>57 mm</td><td>87 mm</td></tr>
+              <tr><th scope="row">Phase</th><td>−24°</td><td>112°</td></tr>
+              <tr><th scope="row">Crest</th><td>2.12 mm</td><td>1.55 mm</td></tr>
+            </tbody>
+          </table>
+          <details>
+            <summary>Simplified node workflow</summary>
+            <ol>
+              <li><strong>Grid → Set Position</strong>Offset alternate rows by half a step.</li>
+              <li><strong>Instance on Points</strong>Place one rib at each point, varying its angle and height with the wave.</li>
+              <li><strong>Translate Instances → Realize Instances</strong>Move the ribs along the wave, then convert them to mesh geometry.</li>
+            </ol>
+          </details>
+        </div>
+      </section>
+
+      <section class="sample" id="bloom" aria-labelledby="bloom-title">
+        <div class="sample-heading">
+          <p class="label">02 &nbsp;·&nbsp; 100 × 100 mm</p>
+          <h2 id="bloom-title">Bloom</h2>
+        </div>
+        <fieldset class="comparison">
+          <legend class="visually-hidden">Bloom pattern</legend>
+          <input class="visually-hidden original" id="bloom-original" name="bloom-view" type="radio" aria-controls="bloom-image" checked>
+          <input class="visually-hidden variant" id="bloom-variant" name="bloom-view" type="radio" aria-controls="bloom-variation">
+          <div class="previews">
+            <img class="original" id="bloom-image" src="./Bloom.webp" width="1280" height="960" alt="Close-up of ivory and pink petals with copper-colored centers on deep red cloth" loading="lazy" decoding="async">
+            <img class="variant" id="bloom-variation" src="./Bloom-variant.webp" width="1280" height="960" alt="Three flowers seen from above, with shorter petals and wider gaps around each ring" loading="lazy" decoding="async">
+          </div>
+          <div class="comparison-tools">
+            <div class="view-options">
+              <label class="original" for="bloom-original">Original</label>
+              <label class="variant" for="bloom-variant">Variant</label>
+            </div>
+            <a class="text-link original" href="./Bloom.jpg">Full size<span class="visually-hidden"> Bloom original JPEG</span> <span aria-hidden="true">↗</span></a>
+            <a class="text-link variant" href="./Bloom-variant.jpg">Full size<span class="visually-hidden"> Bloom variant JPEG</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </fieldset>
+        <div class="sample-notes">
+          <p>The camellia sets the petal count for all three flowers. Reducing its outer ring from 13 petals to 9 opens up the wild rose and apple blossom too.</p>
+          <table>
+            <caption class="visually-hidden">Bloom Geometry Nodes settings</caption>
+            <thead>
+              <tr><th scope="col">Control</th><th scope="col">Original</th><th scope="col">Variant</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Outer petals</th><td>13</td><td>9</td></tr>
+              <tr><th scope="row">Petal reach</th><td>1.00×</td><td>0.83×</td></tr>
+              <tr><th scope="row">Whorl turn</th><td>5.16°</td><td>−21.77°</td></tr>
+              <tr><th scope="row">Relief</th><td>1.00×</td><td>0.82×</td></tr>
+            </tbody>
+          </table>
+          <details>
+            <summary>Simplified node workflow</summary>
+            <ol>
+              <li><strong>Mesh Circle → Instance on Points</strong>Place a petal at each point around a circle, facing outward.</li>
+              <li><strong>Transform Geometry → Join Geometry</strong>Turn each ring and combine the flowers with the leaves and centers.</li>
+              <li><strong>Realize Instances → Transform Geometry</strong>Convert the petals to a mesh and scale the relief vertically.</li>
+            </ol>
+          </details>
+        </div>
+      </section>
+
+      <section class="brief" aria-labelledby="brief-title">
+        <div>
+          <h2 id="brief-title">Start with a sketch</h2>
+          <p>Share a link to your sketch or include the dimensions you need in the project brief.</p>
+        </div>
+        <a class="text-link" href="https://docs.google.com/forms/d/e/1FAIpQLSd3O25a2BZxGk1dHL9_1sSO9ZIZ4ROgQf5vanPXQYZMF0eodQ/viewform">Request a quote <span aria-hidden="true">↗</span></a>
+      </section>
+      <p class="credit">Independent digital studies built in Blender 5.3 with Geometry Nodes and AI-assisted Python scripting. Neither pattern has been physically printed or tested on material.</p>
+    </main>
+
+    <footer class="site-footer study-footer shell">
+      <a class="text-link" href="../index.html"><span aria-hidden="true">←</span> All studies</a>
+      <a class="text-link" href="#main">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
+  </body>
+</html>
