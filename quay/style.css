@@ -31,11 +31,25 @@
   background: var(--image-bed);
 }
 
+.quay-render figcaption,
+.quay-credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
 .quay-render figcaption {
   margin-top: .55rem;
   color: var(--muted);
   font: 650 .7rem/1.4 var(--mono);
   letter-spacing: .055em;
+}
+
+.quay-render .text-link {
+  font-family: system-ui, sans-serif;
+  letter-spacing: normal;
 }
 
 .quay-section {
