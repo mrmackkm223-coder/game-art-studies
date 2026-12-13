@@ -10,6 +10,7 @@
     <link rel="preload" href="../media/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="./style.css">
+    <script src="./planner.js" defer></script>
   </head>
   <body class="study landing">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -28,7 +29,10 @@
             <p class="label">Modular timber dock</p>
             <h1>Landing</h1>
           </div>
-          <p class="landing-intro">The same four modules build a seven-tile elbow and a ten-tile fork.</p>
+          <div class="landing-intro">
+            <p>The same four modules build a seven-tile elbow and a ten-tile fork.</p>
+            <a class="text-link" href="#plan">Plan a dock &amp; see prices <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
         <fieldset class="viewer">
           <legend class="visually-hidden">Dock layout</legend>
@@ -79,6 +83,44 @@
             <img src="./Landing-detail.webp" width="1200" height="1200" alt="A dock tile showing an amber lantern, coiled mooring rope, and a timber pile with metal bands." loading="lazy" decoding="async">
             <figcaption>Blender detail · Ropework, grain and hardware</figcaption>
           </figure>
+        </section>
+
+        <section class="dock-plan" id="plan" aria-labelledby="plan-title">
+          <div class="plan-heading">
+            <h2 id="plan-title">Plan a dock</h2>
+            <p>Both links open an editable quote request. I’ll reply by email after you send it. There’s no charge to ask.</p>
+          </div>
+          <div class="footprint" id="footprint" hidden>
+            <div class="plan-tools" role="group" aria-label="Footprint presets">
+              <button type="button" data-preset="Elbow">Elbow</button>
+              <button type="button" data-preset="Fork">Fork</button>
+              <button type="button" id="reset-plan">Reset</button>
+            </div>
+            <p id="plan-help">Select water beside a deck to add a 2 m tile. Select timber to remove it. Keep the dock connected along shared edges.</p>
+            <div id="dock-grid" role="group" aria-label="Dock footprint, 5 rows by 5 columns" aria-describedby="plan-help plan-keys"></div>
+            <div class="plan-status" role="status" aria-atomic="true">
+              <p id="plan-size"></p>
+              <p id="plan-message"></p>
+            </div>
+            <p id="plan-keys">Use the arrow keys to move and Space or Enter to edit.</p>
+          </div>
+          <div class="dock-offers">
+            <section class="dock-offer" aria-labelledby="custom-title">
+              <h3 id="custom-title">Custom layout</h3>
+              <p class="dock-price">from <strong>US$50</strong></p>
+              <p id="plan-note" hidden>Your footprint goes into the custom brief. The Godot captures above stay the same.</p>
+              <p>Tell me your game engine, target platform and where players need to go. The final price depends on your brief.</p>
+              <a class="dock-quote" id="custom-quote" href="https://docs.google.com/forms/d/e/1FAIpQLSd3O25a2BZxGk1dHL9_1sSO9ZIZ4ROgQf5vanPXQYZMF0eodQ/viewform?usp=pp_url&amp;entry.737270655=Please%20quote%20a%20custom%20Landing%20dock%20layout.%20I%27ll%20describe%20my%20footprint%2C%20game%20engine%20and%20target%20platform%20below.">Request a layout quote <span aria-hidden="true">↗</span></a>
+            </section>
+            <section class="dock-offer" aria-labelledby="kit-title">
+              <h3 id="kit-title">Landing kit</h3>
+              <p class="dock-price">estimated <strong>US$12</strong></p>
+              <p>Get the editable Blender file, four GLBs and an animated Godot 4.5.1 demo with visual previews of both layouts.</p>
+              <p>A separate Godot deck scene includes collision so characters can walk across tile joins.</p>
+              <p>Use the kit in commercial games. Standalone redistribution isn’t permitted.</p>
+              <a class="dock-quote" id="kit-quote" href="https://docs.google.com/forms/d/e/1FAIpQLSd3O25a2BZxGk1dHL9_1sSO9ZIZ4ROgQf5vanPXQYZMF0eodQ/viewform?usp=pp_url&amp;entry.737270655=Please%20confirm%20pricing%20and%20commercial%20use%20terms%20for%20the%20Landing%20dock%20kit.">Ask about the kit <span aria-hidden="true">↗</span></a>
+            </section>
+          </div>
         </section>
       </article>
     </main>
