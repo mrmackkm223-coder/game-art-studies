@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#edf0ea">
+    <meta name="description" content="Two Godot layouts built from Landing, Mack Morton’s four-piece modular timber dock.">
+    <title>Landing · Modular Timber Dock | ForgeWorld Gaming Studio</title>
+    <link rel="preload" href="../media/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body class="study landing">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header shell">
+      <a class="brand" href="../index.html">
+        <span class="forge-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>ForgeWorld Gaming<small>Studio</small></span>
+      </a>
+      <a class="text-link" href="https://docs.google.com/forms/d/e/1FAIpQLSd3O25a2BZxGk1dHL9_1sSO9ZIZ4ROgQf5vanPXQYZMF0eodQ/viewform">Request a quote <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="main" class="shell">
+      <article>
+        <div class="study-heading landing-heading">
+          <div>
+            <p class="label">Modular timber dock</p>
+            <h1>Landing</h1>
+          </div>
+          <p class="landing-intro">The same four modules build a seven-tile elbow and a ten-tile fork.</p>
+        </div>
+        <fieldset class="viewer">
+          <legend class="visually-hidden">Dock layout</legend>
+          <input class="visually-hidden" id="view-primary" name="layout" type="radio" aria-controls="image-primary" checked>
+          <input class="visually-hidden" id="view-secondary" name="layout" type="radio" aria-controls="image-secondary">
+          <div class="layout-bar">
+            <div class="view-options">
+              <label for="view-primary">Elbow</label>
+              <label for="view-secondary">Fork</label>
+            </div>
+            <p class="capture-credit">Godot 4.5.1 captures</p>
+          </div>
+          <div class="viewer-panes">
+            <figure class="view-primary" id="image-primary">
+              <img src="./Elbow.webp" width="1920" height="1200" alt="An angled view of the Elbow dock, with a single right-angle turn over blue-green water." fetchpriority="high">
+            </figure>
+            <figure class="view-secondary" id="image-secondary">
+              <img src="./Fork.webp" width="1920" height="1200" alt="An angled view of the Fork dock, with two routes branching from a shared landing." decoding="async" fetchpriority="low">
+            </figure>
+          </div>
+        </fieldset>
+
+        <section class="kit-guide" aria-labelledby="guide-title">
+          <div class="guide-copy">
+            <h2 id="guide-title">Extend the kit</h2>
+            <ul class="kit-pieces" role="list" aria-label="Kit pieces">
+              <li>Deck</li>
+              <li>Pile</li>
+              <li>Lamp</li>
+              <li>Mooring</li>
+            </ul>
+            <dl class="guide-rules">
+              <div>
+                <dt>Deck grid</dt>
+                <dd>Snap decks to a 2 m grid. Keep the center of each tile clear for walking and place fixtures along the edges.</dd>
+              </div>
+              <div>
+                <dt>Route lighting</dt>
+                <dd>Place lanterns at turns and dock ends so players can read the path ahead.</dd>
+              </div>
+              <div>
+                <dt>Material palette</dt>
+                <dd>Set warm timber and metal hardware against cool water so the dock stays easy to read.</dd>
+              </div>
+            </dl>
+          </div>
+          <figure class="kit-detail">
+            <img src="./Landing-detail.webp" width="1200" height="1200" alt="A dock tile showing an amber lantern, coiled mooring rope, and a timber pile with metal bands." loading="lazy" decoding="async">
+            <figcaption>Blender detail · Ropework, grain and hardware</figcaption>
+          </figure>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer study-footer shell landing-footer">
+      <p>Independent work by Mack Morton. Built in Blender with AI-assisted Python.</p>
+      <a class="text-link" href="../lowtide/"><span aria-hidden="true">←</span> Back to Lowtide</a>
+    </footer>
+  </body>
+</html>
