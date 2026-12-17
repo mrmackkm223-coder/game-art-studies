@@ -135,7 +135,7 @@ h2 { letter-spacing: .005em; }
   padding-block: clamp(1.95rem, 5.1vw, 4.8rem) clamp(1.35rem, 3.55vw, 3rem);
 }
 
-.index-heading h1 { font-size: clamp(2.85rem, 8.3vw, 7.5rem); }
+.index-heading h1 { font-size: clamp(2.85rem, 6.8vw, 5.75rem); }
 .index-heading p { max-width: 25ch; color: var(--muted); font-size: clamp(.88rem, 1.45vw, 1.08rem); }
 
 .project-grid {
@@ -186,14 +186,14 @@ h2 { letter-spacing: .005em; }
 
 .label {
   color: var(--accent);
-  font: 700 .69rem/1.15 var(--mono);
+  font: 700 .75rem/1.15 var(--mono);
   letter-spacing: .105em;
   text-transform: uppercase;
 }
 
 .project-tile h2 {
   margin-top: .36rem;
-  font-size: clamp(2.62rem, 5.4vw, 4.65rem);
+  font-size: clamp(2.2rem, 4.2vw, 3.5rem);
 }
 
 .project-tile a:hover h2 { color: var(--accent); }
