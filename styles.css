@@ -197,7 +197,7 @@ h2 { letter-spacing: .005em; }
 }
 
 .project-tile a:hover h2 { color: var(--accent); }
-.project-tile a > p { color: var(--muted); font-size: .94rem; }
+.project-tile a > p { color: var(--muted); font-size: 1rem; }
 
 .link-arrow {
   display: grid;
