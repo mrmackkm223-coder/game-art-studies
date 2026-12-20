@@ -197,6 +197,7 @@ li[aria-current] .name { color: #923c2d }
 footer { border-top: 1px solid var(--line); padding: 20px 0 36px; display: grid; gap: 14px }
 footer p { color: var(--pale); font-size: .91rem }
 footer a { font-weight: bold; color: var(--gold); text-decoration: none }
+#market-sale { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 14px }
 footer a strong { text-decoration: underline; text-underline-offset: .23em }
 footer a small { display: block; margin-top: 4px; font-size: .92rem; color: var(--pale); font-weight: normal }
 @media (hover:hover) {
@@ -315,6 +316,7 @@ footer a small { display: block; margin-top: 4px; font-size: .92rem; color: var(
   <p>Free samples from ForgeWorld Gaming on itch.io</p>
   <a href="https://forgeworldgaming.itch.io/moonbell-market"><strong>Moonbell Market</strong> <span aria-hidden="true">↗</span><small>16×16 RPG shop tiles</small></a>
   <a href="https://forgeworldgaming.itch.io/petal-pop"><strong>Petal Pop</strong> <span aria-hidden="true">↗</span><small>Six cozy UI sounds</small></a>
+  <a id="market-sale" hidden href="https://itch.io/s/243756/winter-sale-cozy-shop-tiles-and-ui-sounds"><strong>Moonbell Market + Petal Pop · US$3.99</strong> <span aria-hidden="true">↗</span><small>Both full packs with three stalls and 54 UI sounds</small></a>
 </footer>
 </div>
 <script>
@@ -528,6 +530,31 @@ footer a small { display: block; margin-top: 4px; font-size: .92rem; color: var(
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop() });
   render('Open the stall to start your first order.');
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const sale = document.getElementById('market-sale');
+  const start = Date.parse('2026-12-17T18:00:00Z');
+  const end = Date.parse('2027-01-05T18:00:00Z');
+  let timer;
+  function refresh() {
+    clearTimeout(timer);
+    const now = Date.now();
+    sale.hidden = now < start || now >= end;
+    if (now < end) {
+      const next = now < start ? start : end;
+      timer = setTimeout(refresh, Math.min(next - now, 2147483647));
+    }
+  }
+  window.addEventListener('pageshow', refresh);
+  document.addEventListener('visibilitychange', refresh);
+  sale.addEventListener('click', event => {
+    refresh();
+    if (sale.hidden) event.preventDefault();
+  });
+  refresh();
 })();
 </script>
 </body>
