@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Countdown · 05:00</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+body{--ink:#fbfcff;--edge:#698cfd;--rail:#303c52;--paper:#091325;--hint:#b6cbf9;--signal:#8ab9ff}
+body[data-skin="lime"]{--ink:#151e2b;--edge:#a1c53c;--rail:#c3caba;--paper:#f8fcf0;--hint:#354136;--signal:#4c7003}
+.dial{position:absolute;left:5%;bottom:15.25%;width:24%;height:9.8%;border-radius:.71em;display:flex;align-items:center;gap:.89em;padding:0 1.05em;color:var(--ink);background:var(--paper);box-shadow:inset 0 0 0 .09em var(--edge);font:normal 1vw/1 Arial,Helvetica,sans-serif;overflow:hidden}
+.digits{font:700 3.19em/.95 'Consolas','Liberation Mono','Courier New',monospace;font-variant-numeric:tabular-nums;letter-spacing:-.045em;white-space:nowrap;min-width:2.85em}
+.detail{flex:1;display:flex;flex-direction:column;gap:.53em}
+.info{display:flex;align-items:center;justify-content:space-between;gap:.25em;font-size:1.02em;font-weight:700;color:var(--hint);letter-spacing:.09em;white-space:nowrap}
+.info i{display:block;border-radius:50%;height:.53em;width:.53em;background:var(--signal)}
+.track{height:.31em;width:100%;background:var(--rail);border-radius:.5em;overflow:hidden}
+#fill{height:100%;transform-origin:left;background:var(--signal)}
+</style>
+</head>
+<body data-skin="blue">
+<div class="dial" role="timer" aria-label="Stream countdown">
+  <span class="digits" id="digits">05:00</span>
+  <div class="detail"><div class="info"><span id="caption">STARTS IN</span><i></i></div><div class="track"><div id="fill"></div></div></div>
+</div>
+<script>
+'use strict'
+const duration = 300
+const clock = document.getElementById('digits')
+const meter = document.getElementById('fill')
+const caption = document.getElementById('caption')
+const started = performance.now()
+const label = value => String(value).padStart(2,'0')
+function tick() {
+  const remaining = Math.max(0, duration * 1000 - (performance.now() - started))
+  const seconds = Math.ceil(remaining / 1000)
+  clock.textContent = label(Math.floor(seconds / 60)) + ':' + label(seconds % 60)
+  meter.style.transform = 'scaleX(' + Math.min(1, remaining / (duration * 1000)) + ')'
+  if (remaining > 0) setTimeout(tick, Math.min(200, Math.max(10, remaining)))
+  else caption.textContent = 'READY'
+}
+tick()
+</script>
+</body>
+</html>
