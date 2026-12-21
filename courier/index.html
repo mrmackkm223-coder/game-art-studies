@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; media-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#081724">
+  <title>Courier · Character animation study by Mack Morton</title>
+  <style>
+    :root {
+      color-scheme:dark;
+      --ink:#081724; --cream:#fff5e3; --silver:#bfced7;
+      --rule:#34505e; --teal:#76ddd0; --peach:#ffb17e;
+    }
+    * { box-sizing:border-box }
+    body {
+      margin:auto; width:min(90%,78rem); background:var(--ink); color:var(--cream);
+      font:1.0625rem/1.55 "Segoe UI",system-ui,sans-serif; overflow-wrap:anywhere;
+    }
+    h1,h2,p,figure { margin:0 }
+    h1,h2 { font-family:Georgia,serif; font-weight:400; line-height:1; letter-spacing:-.055em }
+    h1 { font-size:clamp(4.25rem,9vw,8rem); margin:.12em 0 .26em }
+    h1 span { color:var(--peach) }
+    h2 { font-size:clamp(2rem,4.5vw,3.35rem) }
+    a { color:var(--teal); text-decoration-thickness:1px; text-underline-offset:.25em }
+    a:hover { color:var(--cream) }
+    :focus-visible { outline:3px solid var(--peach); outline-offset:4px }
+    .label, .counter {
+      font:600 .8rem/1.5 "Courier New",monospace; letter-spacing:.09em;
+      text-transform:uppercase; color:var(--teal);
+    }
+    header,.bar,footer,figcaption { display:flex; flex-wrap:wrap; gap:.5rem 1rem; justify-content:space-between; align-items:baseline }
+    header { border-bottom:1px solid var(--rule); padding:1.25rem 0 }
+    header strong { font-size:1.14rem; letter-spacing:-.035em }
+    .hero,.timing { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:5%; align-items:center }
+    .hero { padding:clamp(2rem,4vw,3.5rem) 0 }
+    .intro p:not(.label) { font-size:clamp(1.07rem,1.6vw,1.32rem); max-width:33ch; color:var(--silver) }
+    .intro .label,.counter { color:var(--peach) }
+    .specs { border-top:1px solid var(--rule); margin-top:1.65rem; padding-top:1rem; display:flex; flex-wrap:wrap; gap:.4rem 1.5rem; font-size:.95rem }
+    video,img { width:100%; height:auto; display:block; aspect-ratio:4/3; background:#030c15; border-radius:.55rem }
+    .bar { padding-top:.75rem; color:var(--silver); font-size:.94rem }
+    .timing { padding:2rem 0 1.5rem; border-top:1px solid var(--rule) }
+    .timing p { max-width:56ch; color:var(--silver) }
+    .strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1rem,2vw,1.6rem) }
+    figcaption { margin-top:.75rem; font-weight:600 }
+    footer { margin-top:2.6rem; padding:1.3rem 0 2.4rem; border-top:1px solid var(--rule) }
+    footer .label { color:var(--silver) }
+    nav { display:flex; flex-wrap:wrap; gap:.9rem 2rem }
+    @media (max-width:50rem) {
+      body { max-width:37rem }
+      .hero,.timing { grid-template-columns:1fr; gap:1.25rem }
+      .intro p:not(.label) { max-width:45ch }
+      h1 { font-size:clamp(4rem,16vw,6rem) }
+      .specs { border:none; margin-top:.8rem; padding:0; gap:.3rem 1rem }
+      .timing { gap:.9rem }
+      .strip { grid-template-columns:1fr; gap:1.6rem }
+      footer,nav { flex-direction:column }
+      .bar a,nav a { display:inline-flex; align-items:center; min-height:2.75rem }
+      .bar { padding-top:.25rem; row-gap:0 }
+      nav { gap:0 }
+    }
+  </style>
+</head>
+<body>
+  <header><strong>Mack Morton</strong><span class="label">Character animation</span></header>
+  <main>
+    <div class="hero">
+      <div class="intro">
+        <p class="label">Personal Blender study</p>
+        <h1 id="title">Courier<span aria-hidden="true">.</span></h1>
+        <p id="action">A little mechanical bird spots something, hops across the platform and pauses for a proud look. One smaller hop brings it back to where it started.</p>
+        <div class="specs"><span>19 bones</span><span>168 frames</span><span>24 fps</span></div>
+      </div>
+      <div>
+        <video controls playsinline muted loop preload="none" width="1120" height="840" poster="poster.webp" aria-labelledby="title" aria-describedby="action">
+          <source src="courier.mp4" type="video/mp4">
+          <a href="courier.mp4">Watch Courier as an MP4</a>
+        </video>
+        <div class="bar"><span>7 seconds · Silent loop</span><a href="courier.mp4">Open MP4</a></div>
+      </div>
+    </div>
+    <section aria-labelledby="landing">
+      <div class="timing">
+        <h2 id="landing">The landing</h2>
+        <p>Watch the feet on the first hop. They touch down at frame 58, but the body keeps dipping for four more frames. That little delay gives Courier some weight.</p>
+      </div>
+      <div class="strip">
+        <figure>
+          <img src="frame-36.webp" width="768" height="576" loading="lazy" alt="Courier crouches on the left of the platform with both feet planted and wings tucked back.">
+          <figcaption>Preparation <span class="counter">Frame 36</span></figcaption>
+        </figure>
+        <figure>
+          <img src="frame-48.webp" width="768" height="576" loading="lazy" alt="At the top of the first hop, Courier spreads both wings with its orange feet clear of the platform.">
+          <figcaption>First hop <span class="counter">Frame 48</span></figcaption>
+        </figure>
+        <figure>
+          <img src="frame-62.webp" width="768" height="576" loading="lazy" alt="Both feet are down on the right. Courier dips its head and closes its eyes.">
+          <figcaption>Landing <span class="counter">Frame 62</span></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span class="label">More personal studies</span>
+    <nav aria-label="Related work">
+      <a href="https://fwg.world/studio/landing/">Landing · Modular docks</a>
+      <a href="https://fwg.world/studio/quay/">Quay · Dock winch</a>
+    </nav>
+  </footer>
+</body>
+</html>
