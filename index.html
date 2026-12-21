@@ -22,6 +22,37 @@
     <link rel="preload" href="./media/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./styles.css">
     <link rel="stylesheet" href="./commission/style.css">
+    <style>
+      .counterpoise { grid-column: 1 / -1; background: #191917; color: #faf1e1 }
+      .counterpoise > a {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        align-items: center;
+      }
+      .counterpoise .views { display: grid; grid-template-columns: 1fr 1fr }
+      .counterpoise img { width: 100%; height: auto; aspect-ratio: 4 / 5 }
+      .counterpoise .copy { padding: clamp(1.25rem, 3.15vw, 3rem) }
+      .counterpoise .label { color: #e4bb80 }
+      .counterpoise h2 {
+        margin: .26em 0 .3em -.045em;
+        font: 400 clamp(2.5rem, 5.02vw, 4.9rem)/1 Georgia, "Times New Roman", serif;
+        letter-spacing: -.063em;
+      }
+      .counterpoise .copy > p:not(.label) { color: #ded7c9; max-width: 36ch; font-size: clamp(.93rem, 1.15vw, 1.12rem) }
+      .counterpoise .open { display: inline-flex; gap: .65rem; align-items: center; color: #e4bb80; font-size: .95rem; font-weight: 600; margin-top: 1.25rem }
+      .counterpoise a:is(:hover,:focus-visible) .open { text-decoration: underline; text-underline-offset: .3em }
+      .counterpoise .open span { font-size: 1.2em }
+      @media (prefers-reduced-motion: no-preference) {
+        .counterpoise .open span { transition: transform .18s ease-out }
+        .counterpoise a:is(:hover,:focus-visible) .open span { transform: translate(.2rem,-.2rem) }
+      }
+      @media (max-width: 47rem) {
+        .counterpoise > a { grid-template-columns: minmax(0, 1fr) }
+        .counterpoise .copy { padding: clamp(1.1rem, 5vw, 2rem) }
+        .counterpoise h2 { font-size: clamp(2.6rem, 12vw, 4.25rem) }
+        .counterpoise .open { margin-top: .75rem }
+      }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -48,6 +79,21 @@
       </div>
 
       <div class="project-grid">
+        <article class="counterpoise">
+          <a href="./counterpoise/" aria-labelledby="counterpoise-title counterpoise-link" aria-describedby="counterpoise-description">
+            <div class="views">
+              <img src="./counterpoise/high-knee.webp" width="1440" height="1800" alt="A wooden mannequin balances on one foot, its opposite arm swinging forward." fetchpriority="high">
+              <img src="./counterpoise/parts.webp" width="1440" height="1800" alt="The same figure separated into 15 shells and 14 ball joints.">
+            </div>
+            <div class="copy">
+              <p class="label">Articulation study</p>
+              <h2 id="counterpoise-title">Counter<i>poise</i></h2>
+              <p id="counterpoise-description">An artist’s mannequin in 29 separate pieces. See how the joints fit in a high step, a deep squat and two more poses.</p>
+              <span id="counterpoise-link" class="open">Explore all five views <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        </article>
+
         <article class="project-tile meridian">
           <a href="./meridian/index.html" aria-labelledby="meridian-title">
             <div class="project-image">

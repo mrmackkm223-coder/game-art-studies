@@ -35,6 +35,8 @@
     header,.bar,footer,figcaption { display:flex; flex-wrap:wrap; gap:.5rem 1rem; justify-content:space-between; align-items:baseline }
     header { border-bottom:1px solid var(--rule); padding:1.25rem 0 }
     header strong { font-size:1.14rem; letter-spacing:-.035em }
+    header .work { display:flex; align-items:baseline; flex-wrap:wrap; gap:.5rem clamp(1rem,3vw,2.5rem) }
+    header .work a { display:inline-flex; align-items:center; gap:.45rem; min-height:2.75rem; font-size:1rem }
     .hero,.timing { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:5%; align-items:center }
     .hero { padding:clamp(2rem,4vw,3.5rem) 0 }
     .intro p:not(.label) { font-size:clamp(1.07rem,1.6vw,1.32rem); max-width:33ch; color:var(--silver) }
@@ -65,7 +67,13 @@
   </style>
 </head>
 <body>
-  <header><strong>Mack Morton</strong><span class="label">Character animation</span></header>
+  <header>
+    <div class="work">
+      <a href="../" rel="noreferrer"><span aria-hidden="true">←</span> All studies</a>
+      <strong>Mack Morton</strong>
+    </div>
+    <span class="label">Character animation</span>
+  </header>
   <main>
     <div class="hero">
       <div class="intro">
