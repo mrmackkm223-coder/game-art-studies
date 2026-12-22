@@ -52,6 +52,34 @@
         .counterpoise h2 { font-size: clamp(2.6rem, 12vw, 4.25rem) }
         .counterpoise .open { margin-top: .75rem }
       }
+      .one-film { grid-column: 1 / -1; background: #1b1a18; color: #fff0d4 }
+      .one-film > a {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        align-items: center;
+      }
+      .one-film img { width: 100%; height: auto; aspect-ratio: 16 / 9 }
+      .one-film .copy { padding: clamp(1.35rem, 3.15vw, 3rem) }
+      .one-film .label { color: #ff9066 }
+      .one-film h2 {
+        margin: .24em 0 .22em .03em;
+        font: 700 clamp(3.25rem, 6.2vw, 6rem)/.98 var(--heading);
+        transform: skewX(-9deg);
+        transform-origin: left bottom;
+        text-transform: uppercase;
+        letter-spacing: -.018em;
+      }
+      .one-film .copy > p:not(.label) { max-width: 33ch; color: #f1e6d5; font-size: clamp(.94rem, 1.16vw, 1.12rem) }
+      .one-film .open { display: inline-flex; gap: .66rem; align-items: center; margin-top: 1.15rem; color: #ff9066; font-size: .98rem; font-weight: 650 }
+      .one-film .open svg { flex: none }
+      .one-film a:is(:hover,:focus-visible) .open { text-decoration: underline; text-underline-offset: .3em }
+      @media (max-width: 50rem) {
+        .one-film > a { grid-template-columns: minmax(0, 1fr) }
+        .one-film img { grid-row: 1 }
+        .one-film .copy { padding: clamp(1.1rem, 5vw, 2rem) }
+        .one-film .copy > p:not(.label) { max-width: 47ch }
+        .one-film .open { margin-top: .8rem }
+      }
     </style>
   </head>
   <body>
@@ -72,7 +100,7 @@
           <a class="text-link" href="https://fwg.world/studio/assets/aegis/">Open the locker</a>
         </div>
         <div>
-          <p>I make game props, environments and short product films in Blender.</p>
+          <p>I make game props, environments, character animation and short product films in Blender.</p>
           <div><a class="text-link" href="https://fwg.world/studio/">Explore the FWG Studio portfolio <span aria-hidden="true">↗</span></a></div>
           <a class="text-link" href="#commissions">Commission prices &amp; reel <span aria-hidden="true">↓</span></a>
         </div>
@@ -91,6 +119,18 @@
               <p id="counterpoise-description">An artist’s mannequin in 29 separate pieces. See how the joints fit in a high step, a deep squat and two more poses.</p>
               <span id="counterpoise-link" class="open">Explore all five views <span aria-hidden="true">↗</span></span>
             </div>
+          </a>
+        </article>
+
+        <article class="one-film">
+          <a href="./on-the-one/" aria-labelledby="one-title one-link" aria-describedby="one-description">
+            <div class="copy">
+              <p class="label">Character animation · 10 sec</p>
+              <h2 id="one-title">On the One</h2>
+              <p id="one-description">Pip throws on four. Rook catches on one. Step through the 15 frames between their gloves.</p>
+              <span class="open" id="one-link"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path fill="currentColor" d="M1 1 13 8 1 15Z"/></svg>Watch both angles</span>
+            </div>
+            <img src="./on-the-one/shot.webp" width="1440" height="810" alt="Pip in green and Rook in red track a blue ball in midair on a maple court." loading="lazy" decoding="async">
           </a>
         </article>
 

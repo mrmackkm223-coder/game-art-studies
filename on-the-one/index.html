@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#1b1a18">
+  <meta name="author" content="Mack Morton">
+  <title>On the One · A Blender short by Mack Morton</title>
+  <meta name="description" content="A sparrow, a rook and a pass that takes exactly one beat. Watch Mack Morton’s ten-second Blender short from two angles and step through four key poses.">
+  <link rel="canonical" href="https://mrmackkm223-coder.github.io/game-art-studies/on-the-one/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="On the One · Mack Morton">
+  <meta property="og:description" content="A ten-second Blender short with an original beat, a wide replay and a frame-by-frame look at the pass.">
+  <meta property="og:url" content="https://mrmackkm223-coder.github.io/game-art-studies/on-the-one/">
+  <meta property="og:image" content="https://mrmackkm223-coder.github.io/game-art-studies/on-the-one/shot.webp">
+  <meta property="og:image:alt" content="A teal sparrow and a vermilion rook on an indoor court.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../media/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="study.css">
+  <script src="study.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="../" rel="noreferrer">
+      <svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path d="M9 1 2 8l7 7M2 8h17"/></svg>
+      All studies
+    </a>
+    <p>Mack Morton <span>Personal Blender study</span></p>
+  </header>
+
+  <main aria-labelledby="title">
+    <div class="masthead">
+      <h1 id="title"><span aria-hidden="true">01</span> On the One</h1>
+      <div class="angles" role="group" aria-label="Play a camera view from the start" hidden>
+        <button type="button" aria-controls="film" aria-pressed="true" data-src="shot.mp4" data-poster="shot.webp">
+          <svg width="23" height="18" viewBox="0 0 23 18" aria-hidden="true">
+            <path d="M1 5h6M4 9h4M1 13h6"/><path d="M11 2v14l11-7Z" fill="currentColor" stroke="none"/>
+          </svg>
+          Moving camera
+        </button>
+        <button type="button" aria-controls="film" aria-pressed="false" data-src="wide.mp4" data-poster="wide.webp">
+          <svg width="23" height="18" viewBox="0 0 23 18" aria-hidden="true">
+            <path d="M1 7V2h6m9 0h6v5m0 4v5h-6m-9 0H1v-5"/><path d="M9 5v8l6-4Z" fill="currentColor" stroke="none"/>
+          </svg>
+          Locked wide
+        </button>
+      </div>
+    </div>
+
+    <figure>
+      <div class="court">
+        <video id="film" width="1920" height="1080" src="shot.mp4" poster="shot.webp" controls playsinline preload="none" aria-label="On the One, moving camera" aria-describedby="story sound">
+          <track kind="captions" srclang="en" label="English" src="court.vtt">
+          <a href="shot.mp4">Watch On the One as an MP4</a>
+        </video>
+        <button type="button" id="start" aria-label="Play On the One" aria-controls="film" hidden>
+          <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M8 4 28 16 8 28Z" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+      <figcaption>
+        <div class="event">
+          <p id="action">Pip throws on four. Rook catches on one.</p>
+          <button id="resume" type="button" aria-controls="film" hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7Z" fill="currentColor" stroke="none"/></svg>
+            Play from here
+          </button>
+        </div>
+        <p class="specs">10 sec <span>24 fps</span> 96 BPM</p>
+      </figcaption>
+      <p id="story" hidden>Pip, the tall teal sparrow on the left, leans back before tossing a blue ball. Rook, the smaller red player, sinks into the catch, looks down and lifts the ball. The two exchange a nod.</p>
+      <p id="notice" role="status"></p>
+    </figure>
+
+    <section aria-labelledby="play">
+      <div class="heading">
+        <div>
+          <h2 id="play">One beat in flight</h2>
+          <p>15 frames from glove to glove.<span id="hint" hidden> Pick a pose to pause the film.</span></p>
+        </div>
+        <div class="steps" role="group" aria-label="Step through the film" hidden>
+          <button type="button" aria-controls="film" aria-label="Previous frame">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2v12m12-12L6 8l8 6Z"/></svg>
+          </button>
+          <span>Frame <output aria-label="Current frame" aria-live="off">000</output></span>
+          <button type="button" aria-controls="film" aria-label="Next frame">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M14 2v12M2 2l8 6-8 6Z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="poses">
+        <a href="prep.webp" data-frame="84">
+          <img width="640" height="360" src="prep.webp" alt="The sparrow prepares to pass from the left.">
+          <span>Wind-up <small>084</small></span>
+        </a>
+        <a href="release.webp" data-frame="105">
+          <img width="640" height="360" src="release.webp" alt="The ball leaves the sparrow.">
+          <span>Release <small>105</small></span>
+        </a>
+        <a href="catch.webp" data-frame="120">
+          <img width="640" height="360" src="catch.webp" alt="The rook receives the ball on the right.">
+          <span>Catch <small>120</small></span>
+        </a>
+        <a href="settle.webp" data-frame="134">
+          <img width="640" height="360" src="settle.webp" alt="The rook settles after the catch.">
+          <span>Settle <small>134</small></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p id="sound">Keyframed in Blender with an original beat and foley.</p>
+    <nav aria-label="Open MP4 files">
+      <a href="shot.mp4">Film MP4 <span aria-hidden="true">↗</span></a>
+      <a href="wide.mp4">Wide replay MP4 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </footer>
+</body>
+</html>

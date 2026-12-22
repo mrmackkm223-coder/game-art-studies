@@ -1,0 +1,185 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../media/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --ink: #1b1a18;
+  --cream: #fff0d3;
+  --clay: #ff704f;
+  --muted: #c7c0b2;
+  --rule: #4c4942;
+  --edge: clamp(1rem, 4vw, 4rem);
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --figures: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+*, *::before, *::after { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  width: min(100% - 2 * var(--edge), 74rem, max(54rem, 122svh));
+  margin: 0 auto;
+  color: var(--cream);
+  background: var(--ink);
+  font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, p, figure { margin: 0 }
+a { text-decoration: none; color: inherit }
+button { color: inherit; font: inherit; cursor: pointer; border: 0; background: none; padding: 0 }
+svg { fill: none; stroke: currentColor; stroke-width: 1.6; flex: none }
+:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px }
+header, .masthead, figcaption, .heading, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+header, footer { font-size: .93rem }
+header { border-bottom: 1px solid var(--rule); padding-block: clamp(.3rem, .8svh, .65rem) }
+header a, footer a, .angles button, .steps button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: .6rem;
+}
+header svg, footer a span { color: var(--clay) }
+header p { font-weight: 600 }
+header p span {
+  margin-left: .85rem;
+  padding-left: 1rem;
+  border-left: 1px solid #726c5f;
+  font-weight: 400;
+  color: var(--muted);
+}
+.masthead { margin: clamp(1.25rem, 3svh, 2.4rem) 0 }
+h1, h2 {
+  font: 700 clamp(3.8rem, min(8.6vw, 11svh), 7.4rem)/.92 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -.035em;
+}
+h1 {
+  display: flex;
+  gap: .25em;
+  align-items: center;
+  transform: skewX(-8deg);
+  padding: 0 .055em .07em;
+}
+h1 span {
+  color: var(--clay);
+  border-right: .045em solid currentColor;
+  padding-right: .38em;
+  margin-top: .1em;
+  font-size: .55em;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.angles { display: flex; gap: .45rem }
+.angles button {
+  padding: .6rem 1rem;
+  font-size: .94rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid #766e60;
+}
+.angles button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--cream);
+  border-color: var(--cream);
+}
+video, img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #100f0e }
+.court { position: relative }
+#start {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  width: clamp(3.05rem, 8.2vw, 5.45rem);
+  aspect-ratio: 1;
+  margin: auto;
+  color: var(--ink);
+  background: var(--cream);
+  border-radius: 50%;
+  box-shadow: 0 3px 18px #12090040;
+}
+#start svg { width: 49%; height: 49% }
+#start:hover, #start:focus-visible { background: var(--clay) }
+video { scroll-margin: 1rem }
+video:not([controls]) { cursor: pointer }
+.event { display: flex; align-items: center; min-height: 2.75rem }
+#resume { display: inline-flex; align-items: center; min-height: 2.75rem; gap: .58rem; font-weight: 600 }
+#resume svg { color: var(--clay) }
+#resume:hover { color: var(--clay) }
+figcaption {
+  padding: .52rem 0;
+  font-size: clamp(1rem, 1.55vw, 1.22rem);
+  letter-spacing: -.02em;
+}
+.specs, .steps span, .poses small {
+  font: 500 .83rem/1.4 var(--figures);
+  text-transform: uppercase;
+  letter-spacing: .045em;
+  color: var(--muted);
+}
+.specs { display: flex; align-items: center; white-space: nowrap }
+.specs span::before, .specs span::after { content: "/"; color: var(--clay); margin: 0 .78rem }
+#notice:not(:empty) { margin: .6rem 0; color: var(--clay) }
+section { border-top: 1px solid var(--rule); margin-top: clamp(1rem, 3.6vw, 3.5rem); padding-top: clamp(1.3rem, 2.8vw, 2.4rem) }
+.heading { margin-bottom: 1.4rem }
+h2 { font-size: clamp(2.1rem, 4.2vw, 3.4rem); letter-spacing: -.018em }
+.heading p { margin-top: .65rem; color: var(--muted) }
+.steps { display: flex; align-items: center; border: 1px solid var(--rule) }
+.steps span { white-space: nowrap; text-align: center; padding: 0 .55rem }
+.steps button { width: 2.75rem }
+.steps output { color: var(--cream) }
+.steps svg { fill: currentColor }
+.poses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.7rem, 1.4vw, 1.35rem) }
+.poses > * { min-width: 0; text-align: left }
+.poses span { display: flex; justify-content: space-between; align-items: baseline; gap: .25rem; margin-top: .6rem; font-weight: 600 }
+.poses small { color: var(--clay) }
+.poses [aria-current="true"] img { outline: 3px solid var(--clay); outline-offset: -3px }
+.poses [aria-current="true"] span { color: var(--clay) }
+footer {
+  border-top: 1px solid var(--rule);
+  margin-top: clamp(2rem, 4.6vw, 4.5rem);
+  padding: .9rem 0 1.6rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+footer nav { display: flex; flex-wrap: wrap; gap: .25rem 1.55rem }
+footer a { color: var(--cream); gap: .35rem }
+@media (hover: hover) {
+  header a:hover, footer a:hover, .poses > :hover { color: var(--clay) }
+  .angles button:hover, .steps button:hover { background: var(--clay); border-color: var(--clay); color: var(--ink) }
+  .poses > :hover img { outline: 2px solid var(--clay); outline-offset: -2px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  a, button { transition: color .14s, background-color .14s, border-color .14s }
+}
+@media (max-width: 49rem) {
+  .masthead, .heading, figcaption { align-items: flex-start; flex-direction: column }
+  .masthead { margin: 1.05rem 0 .85rem }
+  h1 { font-size: min(17vw, 5.3rem) }
+  .angles { width: 100% }
+  .angles button { flex: 1; font-size: .9rem; padding-inline: .4rem }
+  figcaption { gap: .07rem; padding: .42rem 0 .9rem }
+  .heading { gap: .9rem; margin-bottom: 1rem }
+  .steps { justify-content: space-between; width: 100% }
+  .poses { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.1rem }
+  .poses span { margin-top: .35rem; font-size: .93rem }
+  footer { gap: .4rem }
+}
+@media (max-width: 34rem) {
+  header p span { display: none }
+  .specs, .poses small { font-size: .77rem }
+  .specs span::before, .specs span::after { margin: 0 .65rem }
+  .angles button { gap: .4rem; font-size: .84rem }
+  .angles svg { width: 19px }
+  .poses span { font-size: .86rem }
+}
+@media (max-width: 22rem) {
+  .angles button { font-size: .8rem; padding-inline: .15rem }
+  .poses span { flex-wrap: wrap }
+}
