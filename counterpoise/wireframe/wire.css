@@ -1,0 +1,10 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #191917; color: #faf1e1; font: 1rem/1.5 "Segoe UI", system-ui, sans-serif }
+main { width: min(72rem, 100% - 2rem); margin: 0 auto; padding: 2rem 0 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem }
+h1, p, .wide { grid-column: 1 / -1 }
+h1 { margin: 0; font: 400 clamp(1.8rem, 5vw, 3rem)/1.1 Georgia, serif }
+p { margin: 0; max-width: 44rem; color: #c5bfb3 }
+figure { margin: 0 }
+img { display: block; width: 100%; height: auto }
+figcaption { padding-top: .5rem; color: #c5bfb3 }
+.back { color: #e4bb80 }
